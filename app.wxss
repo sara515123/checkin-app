@@ -1,0 +1,401 @@
+/**app.wxss - 宝可梦主题**/
+page {
+  background: linear-gradient(180deg, #FF0000 0%, #FF0000 50%, #FFFFFF 50%, #FFFFFF 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+page::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 20rpx;
+  background: #000000;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 20rpx;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* 宝可梦卡片 */
+.pokemon-card {
+  background: #FFFFFF;
+  border-radius: 30rpx;
+  border: 8rpx solid #000000;
+  box-shadow: 
+    0 15rpx 0 #000000,
+    0 15rpx 30rpx rgba(0, 0, 0, 0.3);
+  padding: 35rpx;
+  margin: 20rpx 0;
+  width: 92%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.pokemon-card::before {
+  content: '';
+  position: absolute;
+  top: -8rpx;
+  left: -8rpx;
+  right: -8rpx;
+  height: 15rpx;
+  background: #FF0000;
+  border-radius: 30rpx 30rpx 0 0;
+}
+
+/* 宝可梦按钮 */
+.pokemon-btn {
+  width: 85%;
+  margin: 25rpx 0;
+  border-radius: 50rpx;
+  font-size: 34rpx;
+  font-weight: bold;
+  height: 100rpx;
+  line-height: 100rpx;
+  border: 6rpx solid #000000;
+  box-shadow: 0 8rpx 0 #000000;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.1s;
+}
+
+.pokemon-btn:active {
+  transform: translateY(8rpx);
+  box-shadow: 0 0 0 #000000;
+}
+
+/* 皮卡丘黄 - 主按钮 */
+.btn-pikachu {
+  background: #FFDE00;
+  color: #000000;
+}
+
+.btn-pikachu::after {
+  content: '⚡';
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 40rpx;
+}
+
+/* 妙蛙种子绿 */
+.btn-bulbasaur {
+  background: #78C850;
+  color: #FFFFFF;
+}
+
+/* 小火龙橙 */
+.btn-charmander {
+  background: #F08030;
+  color: #FFFFFF;
+}
+
+/* 杰尼龟蓝 */
+.btn-squirtle {
+  background: #6890F0;
+  color: #FFFFFF;
+}
+
+/* 超梦紫 */
+.btn-mewtwo {
+  background: #F85888;
+  color: #FFFFFF;
+}
+
+/* 禁用状态 */
+.btn-disabled {
+  background: #B8B8B8;
+  color: #686868;
+  box-shadow: 0 4rpx 0 #686868;
+  border-color: #686868;
+}
+
+/* 精灵球样式 */
+.pokeball {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FF0000 0%, #FF0000 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+  border: 8rpx solid #000000;
+  position: relative;
+  box-shadow: 0 10rpx 20rpx rgba(0,0,0,0.3);
+}
+
+.pokeball::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50rpx;
+  height: 50rpx;
+  background: #FFFFFF;
+  border: 6rpx solid #000000;
+  border-radius: 50%;
+}
+
+.pokeball-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30rpx;
+  height: 30rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #000000;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* 宝可梦文字样式 */
+.text-center {
+  text-align: center;
+}
+
+.text-large {
+  font-size: 60rpx;
+  font-weight: bold;
+}
+
+.text-medium {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.text-small {
+  font-size: 28rpx;
+}
+
+.text-tiny {
+  font-size: 24rpx;
+}
+
+/* 宝可梦配色 */
+.text-red {
+  color: #FF0000;
+}
+
+.text-blue {
+  color: #6890F0;
+}
+
+.text-yellow {
+  color: #FFDE00;
+}
+
+.text-green {
+  color: #78C850;
+}
+
+.text-orange {
+  color: #F08030;
+}
+
+.text-purple {
+  color: #F85888;
+}
+
+.text-black {
+  color: #000000;
+}
+
+.text-white {
+  color: #FFFFFF;
+}
+
+.text-gray {
+  color: #686868;
+}
+
+/* 间距 */
+.margin-top {
+  margin-top: 20rpx;
+}
+
+.margin-bottom {
+  margin-bottom: 20rpx;
+}
+
+.margin-large {
+  margin: 40rpx 0;
+}
+
+.padding {
+  padding: 20rpx;
+}
+
+.padding-large {
+  padding: 40rpx;
+}
+
+/* 宝可梦动画 */
+@keyframes pokeball-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+}
+
+@keyframes thunder {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+@keyframes jump {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30rpx); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+.animate-pokeball {
+  animation: pokeball-shake 1s ease-in-out infinite;
+}
+
+.animate-thunder {
+  animation: thunder 0.5s ease-in-out infinite;
+}
+
+.animate-jump {
+  animation: jump 0.8s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+/* 属性徽章 */
+.type-badge {
+  display: inline-block;
+  padding: 10rpx 25rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  border: 4rpx solid #000000;
+  box-shadow: 0 4rpx 0 #000000;
+}
+
+.type-electric {
+  background: #F8D030;
+  color: #000000;
+}
+
+.type-fire {
+  background: #F08030;
+  color: #FFFFFF;
+}
+
+.type-water {
+  background: #6890F0;
+  color: #FFFFFF;
+}
+
+.type-grass {
+  background: #78C850;
+  color: #FFFFFF;
+}
+
+.type-normal {
+  background: #A8A878;
+  color: #FFFFFF;
+}
+
+/* 标题样式 */
+.page-title {
+  font-size: 52rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-shadow: 
+    4rpx 4rpx 0 #000000,
+    -4rpx -4rpx 0 #000000,
+    4rpx -4rpx 0 #000000,
+    -4rpx 4rpx 0 #000000;
+  margin: 30rpx 0;
+  letter-spacing: 8rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 25rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-title::before,
+.section-title::after {
+  content: '⚡';
+  margin: 0 15rpx;
+  font-size: 32rpx;
+  color: #FFDE00;
+  text-shadow: 2rpx 2rpx 0 #000000;
+}
+
+/* 列表项 */
+.list-item {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 25rpx;
+  margin: 15rpx 0;
+  border: 6rpx solid #000000;
+  box-shadow: 0 6rpx 0 #000000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 进度条 */
+.pokemon-progress {
+  background: #E0E0E0;
+  border-radius: 30rpx;
+  height: 35rpx;
+  overflow: hidden;
+  border: 4rpx solid #000000;
+}
+
+.pokemon-progress-bar {
+  height: 100%;
+  border-radius: 25rpx;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.pokemon-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 100%);
+  border-radius: 25rpx 25rpx 0 0;
+}
+
+.progress-high {
+  background: linear-gradient(90deg, #78C850, #4E8234);
+}
+
+.progress-medium {
+  background: linear-gradient(90deg, #F8D030, #A1871F);
+}
+
+.progress-low {
+  background: linear-gradient(90deg, #FF0000, #A60000);
+}

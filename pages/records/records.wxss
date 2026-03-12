@@ -1,0 +1,233 @@
+/* 宝可梦主题 - 记录页面 */
+
+/* 头部 */
+.pokemon-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+}
+
+.pokeball-small {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FF0000 0%, #FF0000 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+  border: 4rpx solid #000000;
+  margin: 0 20rpx;
+  position: relative;
+}
+
+/* 记录列表 */
+.records-list {
+  max-height: 65vh;
+}
+
+.record-pokemon-card {
+  background: #FFFFFF;
+  border-radius: 25rpx;
+  padding: 25rpx;
+  margin-bottom: 25rpx;
+  border: 6rpx solid #000000;
+  box-shadow: 0 8rpx 0 #000000;
+}
+
+.record-header-pokemon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 4rpx dashed #E0E0E0;
+}
+
+.date-pokeball {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #FF0000 0%, #FF0000 45%, #000000 45%, #000000 55%, #FFFFFF 55%, #FFFFFF 100%);
+  padding: 15rpx 25rpx;
+  border-radius: 20rpx;
+  border: 4rpx solid #000000;
+  box-shadow: 0 4rpx 0 #000000;
+}
+
+.poke-day {
+  font-size: 24rpx;
+  color: #FFFFFF;
+  font-weight: bold;
+  text-shadow: 2rpx 2rpx 0 #000000;
+}
+
+.poke-date {
+  font-size: 30rpx;
+  color: #000000;
+  font-weight: bold;
+}
+
+.day-total {
+  padding: 15rpx 30rpx;
+  border-radius: 25rpx;
+  border: 4rpx solid #000000;
+  box-shadow: 0 4rpx 0 #000000;
+  display: flex;
+  align-items: baseline;
+}
+
+.total-plus {
+  background: #78C850;
+}
+
+.total-minus {
+  background: #FF6B6B;
+}
+
+.total-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+.total-unit {
+  font-size: 22rpx;
+  color: #FFFFFF;
+  margin-left: 5rpx;
+}
+
+/* 记录体 */
+.record-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.pokemon-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  border: 4rpx solid #000000;
+}
+
+.row-checked {
+  background: #E8F5E9;
+}
+
+.row-missed {
+  background: #FFF3E0;
+}
+
+.row-icon {
+  font-size: 45rpx;
+  margin-right: 20rpx;
+  width: 60rpx;
+  text-align: center;
+}
+
+.row-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.row-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #000000;
+}
+
+.row-detail {
+  font-size: 24rpx;
+  color: #686868;
+  margin-top: 5rpx;
+}
+
+.row-missed {
+  font-size: 24rpx;
+  color: #FF6B6B;
+  font-weight: bold;
+  margin-top: 5rpx;
+}
+
+.row-value {
+  display: flex;
+  align-items: center;
+}
+
+.value-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 10rpx 20rpx;
+  background: #FFFFFF;
+  border-radius: 15rpx;
+  border: 3rpx solid #000000;
+}
+
+.missed-icon {
+  font-size: 35rpx;
+}
+
+/* 空状态 */
+.empty-pokemon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-pokeball {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FF0000 0%, #FF0000 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+  border: 8rpx solid #000000;
+  margin-bottom: 40rpx;
+  position: relative;
+  animation: pokeball-shake 2s ease-in-out infinite;
+}
+
+.empty-pokeball .pokeball-button {
+  width: 40rpx;
+  height: 40rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #000000;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.empty-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+  margin-bottom: 20rpx;
+  text-shadow: 
+    4rpx 4rpx 0 #000000,
+    -4rpx -4rpx 0 #000000;
+}
+
+.empty-desc {
+  font-size: 30rpx;
+  color: #FFFFFF;
+  margin-bottom: 40rpx;
+  text-shadow: 2rpx 2rpx 0 #000000;
+}
+
+.empty-types {
+  display: flex;
+  gap: 30rpx;
+}
+
+.mini-type {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35rpx;
+  border: 4rpx solid #000000;
+  box-shadow: 0 6rpx 0 #000000;
+}

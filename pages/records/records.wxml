@@ -1,0 +1,76 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="pokemon-header">
+    <view class="pokeball-small animate-pokeball"></view>
+    <text class="page-title">打卡记录</text>
+    <view class="pokeball-small animate-pokeball"></view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="pokemon-card" wx:if="{{records.length > 0}}">
+    <view class="section-title">📅 每日考勤</view>
+    
+    <scroll-view class="records-list" scroll-y>
+      <view wx:for="{{records}}" wx:key="date" class="record-pokemon-card">
+        <view class="record-header-pokemon">
+          <view class="date-pokeball">
+            <text class="poke-day">{{item.dayOfWeek}}</text>
+            <text class="poke-date">{{item.dayNumber}}日</text>
+          </view>
+          <view class="day-total {{item.totalChange >= 0 ? 'total-plus' : 'total-minus'}}">
+            <text class="total-value">{{item.totalChange > 0 ? '+' : ''}}{{item.totalChange}}</text>
+            <text class="total-unit">分钟</text>
+          </view>
+        </view>
+        
+        <view class="record-body">
+          <!-- 起床打卡 -->
+          <view class="pokemon-row {{item.wakeUpChange !== 0 ? 'row-checked' : 'row-missed'}}">
+            <view class="row-icon">{{item.wakeUpChange !== 0 ? '☀️' : '⚪'}}</view>
+            <view class="row-info">
+              <text class="row-title">起床打卡</text>
+              <text class="row-detail" wx:if="{{item.wakeUpTime}}">{{item.wakeUpTime}}</text>
+              <text class="row-missed" wx:else>未打卡</text>
+            </view>
+            <view class="row-value">
+              <text wx:if="{{item.wakeUpChange !== 0}}" class="value-text {{item.wakeUpChange >= 0 ? 'text-green' : 'text-red'}}">
+                {{item.wakeUpChange > 0 ? '+' : ''}}{{item.wakeUpChange}}
+              </text>
+              <text wx:else class="missed-icon">❌</text>
+            </view>
+          </view>
+
+          <!-- 出门打卡 -->
+          <view class="pokemon-row {{item.goOutChange !== 0 ? 'row-checked' : 'row-missed'}}">
+            <view class="row-icon">{{item.goOutChange !== 0 ? '🎒' : '⚪'}}</view>
+            <view class="row-info">
+              <text class="row-title">出门打卡</text>
+              <text class="row-detail" wx:if="{{item.goOutTime}}">{{item.goOutTime}}</text>
+              <text class="row-missed" wx:else>未打卡</text>
+            </view>
+            <view class="row-value">
+              <text wx:if="{{item.goOutChange !== 0}}" class="value-text {{item.goOutChange >= 0 ? 'text-green' : 'text-red'}}">
+                {{item.goOutChange > 0 ? '+' : ''}}{{item.goOutChange}}
+              </text>
+              <text wx:else class="missed-icon">❌</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty-pokemon" wx:if="{{records.length === 0}}">
+    <view class="empty-pokeball">
+      <view class="pokeball-button"></view>
+    </view>
+    <text class="empty-title">还没有记录</text>
+    <text class="empty-desc">快去捕捉时间吧！</text>
+    <view class="empty-types">
+      <view class="mini-type type-electric">⚡</view>
+      <view class="mini-type type-fire">🔥</view>
+      <view class="mini-type type-water">💧</view>
+    </view>
+  </view>
+</view>

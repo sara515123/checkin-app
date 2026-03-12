@@ -1,0 +1,9 @@
+{
+  "name": "initWeeklyTime",
+  "version": "1.0.0",
+  "description": "每周初始化游戏时间",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

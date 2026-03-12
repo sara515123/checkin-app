@@ -1,0 +1,128 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="pokemon-header">
+    <view class="pokeball-small animate-pokeball"></view>
+    <text class="page-title">本周统计</text>
+    <view class="pokeball-small animate-pokeball"></view>
+  </view>
+
+  <!-- 游戏时间大卡片 - 带进度条 -->
+  <view class="master-ball-card {{weeklyStats.currentTime <= 10 ? 'critical' : ''}}">
+    <view class="master-ball-visual">
+      <view class="master-ball-top"></view>
+      <view class="master-ball-center">
+        <view class="center-button {{weeklyStats.currentTime <= 10 ? 'button-red' : ''}}"></view>
+      </view>
+      <view class="master-ball-bottom"></view>
+    </view>
+    <view class="master-ball-info">
+      <text class="info-label">本周游戏时间</text>
+      <text class="info-value {{weeklyStats.currentTime <= 10 ? 'animate-thunder' : ''}}">{{weeklyStats.currentTime}}</text>
+      <text class="info-unit">分钟</text>
+      
+      <!-- 进度条 -->
+      <view class="game-progress-section">
+        <view class="progress-bar-bg">
+          <view class="progress-bar-fill {{weeklyStats.currentTime > 60 ? 'fill-super' : (weeklyStats.currentTime > 30 ? 'fill-good' : (weeklyStats.currentTime > 10 ? 'fill-warning' : 'fill-danger'))}}" 
+                style="width: {{weeklyStats.currentTime > 100 ? 100 : weeklyStats.currentTime}}%"></view>
+        </view>
+        <view class="progress-info">
+          <text class="progress-text">{{weeklyStats.currentTime}}/60 分钟</text>
+          <text class="progress-status {{weeklyStats.currentTime >= 60 ? 'status-super' : (weeklyStats.currentTime > 30 ? 'status-good' : (weeklyStats.currentTime > 10 ? 'status-warning' : 'status-danger'))}}">
+            {{weeklyStats.currentTime >= 60 ? '⭐ 超级棒！' : (weeklyStats.currentTime > 30 ? '😊 还不错' : (weeklyStats.currentTime > 10 ? '⚡ 加油哦' : '💔 时间不足'))}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计详情 -->
+  <view class="pokemon-card">
+    <view class="section-title">📊 统计详情</view>
+    
+    <view class="pokemon-stats-grid">
+      <view class="stat-pokemon-box">
+        <view class="stat-pokeball type-normal"></view>
+        <text class="stat-name">初始时间</text>
+        <text class="stat-num">{{weeklyStats.initialTime}}</text>
+      </view>
+      
+      <view class="stat-pokemon-box" wx:if="{{weeklyStats.earnedTime > 0}}">
+        <view class="stat-pokeball type-electric"></view>
+        <text class="stat-name">赚取时间</text>
+        <text class="stat-num text-green">+{{weeklyStats.earnedTime}}</text>
+      </view>
+      
+      <view class="stat-pokemon-box" wx:if="{{weeklyStats.lostTime > 0}}">
+        <view class="stat-pokeball type-fire"></view>
+        <text class="stat-name">失去时间</text>
+        <text class="stat-num text-red">-{{weeklyStats.lostTime}}</text>
+      </view>
+      
+      <view class="stat-pokemon-box" wx:if="{{weeklyStats.missedPenalty > 0}}">
+        <view class="stat-pokeball type-electric"></view>
+        <text class="stat-name">惩罚</text>
+        <text class="stat-num text-yellow">-{{weeklyStats.missedPenalty}}</text>
+      </view>
+      
+      <view class="stat-pokemon-box">
+        <view class="stat-pokeball type-water"></view>
+        <text class="stat-name">未打卡</text>
+        <text class="stat-num {{weeklyStats.missedCount > 2 ? 'text-red animate-thunder' : ''}}">{{weeklyStats.missedCount}}</text>
+      </view>
+    </view>
+
+    <!-- 警告 -->
+    <view class="pokemon-warning" wx:if="{{weeklyStats.missedCount > 2}}">
+      <text class="warning-icon">⚡</text>
+      <text class="warning-msg">超过2次未打卡，每次额外扣除10分钟！</text>
+    </view>
+  </view>
+
+  <!-- 打卡记录 -->
+  <view class="pokemon-card">
+    <view class="section-title">📅 本周打卡</view>
+    
+    <view class="week-pokemon-list">
+      <view class="day-pokemon-item" wx:for="{{weeklyStats.weeklyRecords}}" wx:key="date">
+        <view class="day-poke-header">
+          <view class="day-pokeball-mini">
+            <text class="mini-text">{{item.dayOfWeek.substring(1)}}</text>
+          </view>
+          <text class="day-full">{{item.date}}</text>
+        </view>
+        
+        <view class="day-poke-status">
+          <view class="poke-status-item {{item.wakeUp.checked ? 'status-ok' : 'status-miss'}}">
+            <text class="status-icon">{{item.wakeUp.checked ? '☀️' : '⚪'}}</text>
+            <view class="status-text-box">
+              <text class="status-label">起床</text>
+              <text class="status-value" wx:if="{{item.wakeUp.checked}}">
+                {{item.wakeUp.timeChange > 0 ? '+' : ''}}{{item.wakeUp.timeChange}}
+              </text>
+              <text class="status-miss" wx:else>未打卡</text>
+            </view>
+          </view>
+          
+          <view class="poke-status-item {{item.goOut.checked ? 'status-ok' : 'status-miss'}}">
+            <text class="status-icon">{{item.goOut.checked ? '🎒' : '⚪'}}</text>
+            <view class="status-text-box">
+              <text class="status-label">出门</text>
+              <text class="status-value" wx:if="{{item.goOut.checked}}">
+                {{item.goOut.timeChange > 0 ? '+' : ''}}{{item.goOut.timeChange}}
+              </text>
+              <text class="status-miss" wx:else>未打卡</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 周五提示 -->
+  <view class="friday-pokemon" wx:if="{{isFriday}}">
+    <view class="friday-pokeball"></view>
+    <text class="friday-text">今天是周五！</text>
+    <text class="friday-sub">本周统计完成</text>
+  </view>
+</view>

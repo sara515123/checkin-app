@@ -1,0 +1,418 @@
+/* 宝可梦主题 - 统计页面 */
+
+/* 头部 */
+.pokemon-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+}
+
+.pokeball-small {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FF0000 0%, #FF0000 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+  border: 4rpx solid #000000;
+  margin: 0 20rpx;
+  position: relative;
+}
+
+/* 大师球卡片 */
+.master-ball-card {
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 40rpx;
+  margin: 20rpx 0;
+  width: 92%;
+  border: 8rpx solid #000000;
+  box-shadow: 0 15rpx 0 #000000;
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+}
+
+.master-ball-card.critical {
+  background: #FFEBEE;
+  border-color: #FF0000;
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+.master-ball-visual {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  border: 6rpx solid #000000;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.master-ball-top {
+  height: 48%;
+  background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+}
+
+.master-ball-center {
+  height: 4%;
+  background: #000000;
+  position: relative;
+}
+
+.center-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50rpx;
+  height: 50rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #000000;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.center-button.button-red {
+  background: #FF0000;
+  animation: thunder 0.5s ease-in-out infinite;
+}
+
+.master-ball-bottom {
+  height: 48%;
+  background: #FFFFFF;
+}
+
+.master-ball-info {
+  flex: 1;
+  text-align: center;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #686868;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.info-value {
+  font-size: 80rpx;
+  font-weight: bold;
+  color: #FFDE00;
+  text-shadow: 
+    4rpx 4rpx 0 #000000,
+    -2rpx -2rpx 0 #000000;
+  display: block;
+}
+
+.info-unit {
+  font-size: 32rpx;
+  color: #000000;
+  font-weight: bold;
+}
+
+/* 游戏时间进度条 */
+.game-progress-section {
+  margin-top: 25rpx;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 20rpx;
+  padding: 20rpx;
+}
+
+.progress-bar-bg {
+  background: #E0E0E0;
+  border-radius: 20rpx;
+  height: 25rpx;
+  overflow: hidden;
+  border: 3rpx solid #000000;
+  margin-bottom: 15rpx;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 17rpx;
+  transition: width 0.5s ease;
+}
+
+.fill-super {
+  background: linear-gradient(90deg, #FFD700, #FFA500);
+}
+
+.fill-good {
+  background: linear-gradient(90deg, #78C850, #4E8234);
+}
+
+.fill-warning {
+  background: linear-gradient(90deg, #F8D030, #B8A038);
+}
+
+.fill-danger {
+  background: linear-gradient(90deg, #FF0000, #A60000);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #686868;
+  font-weight: bold;
+}
+
+.progress-status {
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.status-super {
+  color: #FFD700;
+  text-shadow: 1rpx 1rpx 0 #000000;
+}
+
+.status-good {
+  color: #78C850;
+}
+
+.status-warning {
+  color: #F8D030;
+}
+
+.status-danger {
+  color: #FF0000;
+}
+
+/* 统计网格 */
+.pokemon-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25rpx;
+  margin-top: 20rpx;
+}
+
+.stat-pokemon-box {
+  background: #F5F5F5;
+  border-radius: 25rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  border: 6rpx solid #000000;
+  box-shadow: 0 8rpx 0 #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-pokeball {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  border: 4rpx solid #000000;
+  margin-bottom: 15rpx;
+  position: relative;
+}
+
+.stat-pokeball.type-normal {
+  background: linear-gradient(180deg, #A8A878 0%, #A8A878 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+}
+
+.stat-pokeball.type-fire {
+  background: linear-gradient(180deg, #F08030 0%, #F08030 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+}
+
+.stat-pokeball.type-electric {
+  background: linear-gradient(180deg, #F8D030 0%, #F8D030 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+}
+
+.stat-pokeball.type-water {
+  background: linear-gradient(180deg, #6890F0 0%, #6890F0 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+}
+
+.stat-name {
+  font-size: 26rpx;
+  color: #686868;
+  margin-bottom: 10rpx;
+}
+
+.stat-num {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #000000;
+}
+
+/* 警告 */
+.pokemon-warning {
+  background: #FFF3E0;
+  border: 6rpx dashed #FF6B6B;
+  border-radius: 20rpx;
+  padding: 25rpx;
+  margin-top: 25rpx;
+  display: flex;
+  align-items: center;
+}
+
+.warning-icon {
+  font-size: 50rpx;
+  margin-right: 20rpx;
+  animation: thunder 0.5s ease-in-out infinite;
+}
+
+.warning-msg {
+  font-size: 28rpx;
+  color: #D32F2F;
+  font-weight: bold;
+  flex: 1;
+}
+
+/* 打卡列表 */
+.week-pokemon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.day-pokemon-item {
+  background: #FFFFFF;
+  border-radius: 25rpx;
+  padding: 25rpx;
+  border: 6rpx solid #000000;
+  box-shadow: 0 8rpx 0 #000000;
+}
+
+.day-poke-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 4rpx dashed #E0E0E0;
+}
+
+.day-pokeball-mini {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FF0000 0%, #FF0000 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+  border: 4rpx solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.mini-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #000000;
+  z-index: 1;
+}
+
+.day-full {
+  font-size: 28rpx;
+  color: #686868;
+  font-weight: bold;
+}
+
+.day-poke-status {
+  display: flex;
+  gap: 20rpx;
+}
+
+.poke-status-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-radius: 15rpx;
+  border: 4rpx solid #000000;
+}
+
+.poke-status-item.status-ok {
+  background: #E8F5E9;
+}
+
+.poke-status-item.status-miss {
+  background: #FFF3E0;
+}
+
+.status-icon {
+  font-size: 40rpx;
+  margin-right: 15rpx;
+}
+
+.status-text-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-label {
+  font-size: 24rpx;
+  color: #686868;
+}
+
+.status-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #000000;
+}
+
+.status-miss {
+  font-size: 24rpx;
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+/* 周五提示 */
+.friday-pokemon {
+  background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+  border-radius: 30rpx;
+  padding: 40rpx;
+  text-align: center;
+  border: 8rpx solid #000000;
+  box-shadow: 0 15rpx 0 #000000;
+  margin-top: 20rpx;
+}
+
+.friday-pokeball {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #9C27B0 0%, #9C27B0 48%, #000000 48%, #000000 52%, #FFFFFF 52%, #FFFFFF 100%);
+  border: 6rpx solid #000000;
+  margin: 0 auto 25rpx;
+  position: relative;
+  animation: pokeball-shake 1s ease-in-out infinite;
+}
+
+.friday-pokeball::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30rpx;
+  height: 30rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #000000;
+  border-radius: 50%;
+}
+
+.friday-text {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-shadow: 3rpx 3rpx 0 #000000;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.friday-sub {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10rpx); }
+  75% { transform: translateX(10rpx); }
+}

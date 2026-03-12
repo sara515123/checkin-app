@@ -1,0 +1,136 @@
+<view class="container">
+  <!-- 精灵球装饰 -->
+  <view class="pokeball-decoration animate-pokeball">
+    <view class="pokeball-inner"></view>
+  </view>
+
+  <!-- 实时时间大显示 -->
+  <view class="clock-section">
+    <view class="clock-label">⏰ 当前时间</view>
+    <view class="clock-display">
+      <text class="clock-time">{{currentTime}}</text>
+      <text class="clock-date">{{currentDate}} {{currentWeekDay}}</text>
+    </view>
+  </view>
+
+  <!-- 今日打卡 - 横屏并排显示 -->
+  <view class="checkin-container">
+    <view class="section-title">今日打卡</view>
+    
+    <view class="checkin-wrapper">
+      <!-- 起床打卡 -->
+      <view class="checkin-box {{hasCheckedIn.wakeUp ? 'checked' : ''}}">
+        <view class="checkin-header">
+          <text class="pokemon-emoji">☀️</text>
+          <view class="checkin-title-box">
+            <text class="checkin-title">起床打卡</text>
+            <text class="checkin-target">目标: 07:10</text>
+          </view>
+          <view class="type-badge type-grass" wx:if="{{!hasCheckedIn.wakeUp}}">未打卡</view>
+          <view class="type-badge type-electric" wx:else>已完成</view>
+        </view>
+        
+        <view class="checkin-result" wx:if="{{wakeUpTime}}">
+          <text class="result-time">打卡时间: {{wakeUpTime}}</text>
+          <text class="result-value {{todaySummary.wakeUpChange >= 0 ? 'text-green' : 'text-red'}}">
+            {{todaySummary.wakeUpChange > 0 ? '+' : ''}}{{todaySummary.wakeUpChange}}分钟
+          </text>
+        </view>
+        
+        <button 
+          class="pokemon-btn {{hasCheckedIn.wakeUp ? 'btn-disabled' : 'btn-charmander'}}" 
+          bindtap="checkIn"
+          data-type="wakeUp"
+          disabled="{{hasCheckedIn.wakeUp}}">
+          {{hasCheckedIn.wakeUp ? '✓ 已完成' : '🔥 起床打卡'}}
+        </button>
+      </view>
+
+      <!-- 出门打卡 -->
+      <view class="checkin-box {{hasCheckedIn.goOut ? 'checked' : ''}}">
+        <view class="checkin-header">
+          <text class="pokemon-emoji">🎒</text>
+          <view class="checkin-title-box">
+            <text class="checkin-title">出门打卡</text>
+            <text class="checkin-target">目标: 07:55</text>
+          </view>
+          <view class="type-badge type-water" wx:if="{{!hasCheckedIn.goOut}}">未打卡</view>
+          <view class="type-badge type-electric" wx:else>已完成</view>
+        </view>
+        
+        <view class="checkin-result" wx:if="{{goOutTime}}">
+          <text class="result-time">打卡时间: {{goOutTime}}</text>
+          <text class="result-value {{todaySummary.goOutChange >= 0 ? 'text-green' : 'text-red'}}">
+            {{todaySummary.goOutChange > 0 ? '+' : ''}}{{todaySummary.goOutChange}}分钟
+          </text>
+        </view>
+        
+        <button 
+          class="pokemon-btn {{hasCheckedIn.goOut ? 'btn-disabled' : 'btn-squirtle'}}" 
+          bindtap="checkIn"
+          data-type="goOut"
+          disabled="{{hasCheckedIn.goOut}}">
+          {{hasCheckedIn.goOut ? '✓ 已完成' : '💧 出门打卡'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日总结 -->
+  <view class="pokemon-card" wx:if="{{todaySummary}}">
+    <view class="section-title">今日总结</view>
+    <view class="summary-row">
+      <view class="summary-item">
+        <text class="item-emoji">☀️</text>
+        <text class="item-label">起床</text>
+        <text class="item-value {{todaySummary.wakeUpChange >= 0 ? 'text-green' : 'text-red'}}">
+          {{todaySummary.wakeUpChange > 0 ? '+' : ''}}{{todaySummary.wakeUpChange}}
+        </text>
+      </view>
+      <view class="summary-item">
+        <text class="item-emoji">🎒</text>
+        <text class="item-label">出门</text>
+        <text class="item-value {{todaySummary.goOutChange >= 0 ? 'text-green' : 'text-red'}}">
+          {{todaySummary.goOutChange > 0 ? '+' : ''}}{{todaySummary.goOutChange}}
+        </text>
+      </view>
+      <view class="summary-item total">
+        <text class="item-emoji">📊</text>
+        <text class="item-label">总计</text>
+        <text class="item-value {{todaySummary.totalChange >= 0 ? 'text-green' : 'text-red'}}">
+          {{todaySummary.totalChange > 0 ? '+' : ''}}{{todaySummary.totalChange}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip-card" wx:if="{{!hasCheckedIn.wakeUp || !hasCheckedIn.goOut}}">
+    <text class="tip-emoji">⚡</text>
+    <text class="tip-text">
+      {{!hasCheckedIn.wakeUp ? '记得起床打卡！按时打卡可以获得更多游戏时间！' : '记得出门打卡！坚持就是胜利！'}}
+    </text>
+  </view>
+</view>
+
+<!-- 打卡成功特效 -->
+<view class="success-overlay" hidden="{{!showToast}}">
+  <view class="success-content">
+    <view class="success-pokeball animate-pokeball">
+      <view class="pokeball-button"></view>
+    </view>
+    <text class="success-title {{timeChange >= 0 ? 'text-yellow' : 'text-red'}}">
+      {{timeChange >= 0 ? '成功捕捉！' : ' missed!'}}
+    </text>
+    <text class="success-value {{timeChange >= 0 ? 'text-yellow' : 'text-red'}}">
+      {{timeChange > 0 ? '+' : ''}}{{timeChange}} 分钟
+    </text>
+    <view class="success-sparkles">
+      <text class="sparkle">⚡</text>
+      <text class="sparkle">⭐</text>
+      <text class="sparkle">⚡</text>
+      <text class="sparkle">⭐</text>
+      <text class="sparkle">⚡</text>
+    </view>
+  </view>
+</view>

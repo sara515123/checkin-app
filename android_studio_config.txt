@@ -1,0 +1,62 @@
+# Android Studio SDK Manager 镜像配置
+
+## 方法一：在Android Studio中配置（推荐）
+
+### 1. 打开SDK Manager
+- 菜单: Tools → SDK Manager
+- 或快捷键: Ctrl + Alt + Shift + S
+
+### 2. 配置HTTP Proxy
+- 切换到 "SDK Tools" 选项卡
+- 点击右下角的 "SDK Manager" → "Settings"
+- 选择 "HTTP Proxy" 选项卡
+
+### 3. 配置腾讯云镜像（推荐）
+- 勾选 "Manual proxy configuration"
+- Host name: mirrors.cloud.tencent.com
+- Port number: 80
+- 勾选 "HTTP Proxy" 和 "HTTPS Proxy"
+- 点击 "OK"
+
+### 4. 配置阿里云镜像（备选）
+- Host name: maven.aliyun.com
+- Port number: 80
+- 其他同上
+
+## 方法二：修改配置文件（高级）
+
+### 文件位置
+- Windows: C:\Users\用户名\.android\repositories.cfg
+
+### 配置内容
+```
+# 腾讯云镜像
+count=0
+
+# 阿里云镜像
+proxy.type=http
+proxy.host=maven.aliyun.com
+proxy.port=80
+```
+
+## 方法三：命令行配置
+
+### 创建repositories.cfg文件
+```powershell
+echo "count=0" > $env:USERPROFILE\.android\repositories.cfg
+```
+
+## 验证配置是否生效
+
+1. 打开 SDK Manager
+2. 点击 "SDK Platforms" 或 "SDK Tools"
+3. 查看是否能正常加载列表
+4. 如果能加载说明配置成功
+
+---
+
+## 注意事项
+
+- 配置后需要重启Android Studio才能生效
+- 如果某个镜像无法访问，尝试切换到另一个镜像
+- 首次配置后可能需要几分钟才能生效
